@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Are you sure? - SangLengz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Mali', cursive;
+            /* สีพื้นหลังส้มพาสเทล ให้ฟีล "หยุดก่อนน" */
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .trap-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 85%;
+            position: relative;
+            /* อนิเมชั่นสั่นๆ เหมือนบอกว่า "อย่าไปนะ" */
+            animation: shake 3s infinite ease-in-out;
+            border: 4px solid #fff;
+        }
+
+        .emoji-icon {
+            font-size: 5rem;
+            margin-bottom: 10px;
+            display: block;
+            animation: bounce 1s infinite alternate;
+        }
+
+        h2 {
+            color: #ff6b6b;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 0px #fff;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px dashed #ffcc80;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* ปุ่มกลับเข้ากล่อง (ทำให้เด่นสุดๆ) */
+        .btn-stay {
+            background: linear-gradient(45deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(67, 233, 123, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-stay:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(67, 233, 123, 0.6);
+        }
+
+        /* ปุ่มจะออก (ทำให้ดูจืดๆ หรือดูเศร้าๆ) */
+        .btn-leave {
+            background: #ffe0e0;
+            color: #ff6b6b;
+            padding: 12px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .btn-leave:hover {
+            background: #ffcccc;
+            border-color: #ff6b6b;
+            transform: translateY(2px);
+        }
+
+        /* Animations */
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(2deg); }
+            75% { transform: rotate(-2deg); }
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+
+        /* ตกแต่งพื้นหลัง */
+        .pattern {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(#ffffff 20%, transparent 20%);
+            background-position: 0 0;
+            background-size: 30px 30px;
+            opacity: 0.2;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pattern"></div>
+
+    <div class="trap-card">
+        <div class="emoji-icon">🧐</div>
+        <h2>นั่นแน่!! กดกลับทำไม?</h2>
+        
+        <p>
+            <strong>เข้าแล้วห้ามออกนะจ๊ะ!</strong><br>
+            ในกล่องมีความลับซ่อนอยู่นะ<br>
+            จะไม่ไปดูจริงๆ เหรอ?
+        </p>
+
+        <div class="btn-container">
+            <a href="sanglengz.html" class="btn-stay">
+                🔙 กลับเข้ากล่องเดี๋ยวนี้!
+            </a>
+
+            <a href="crying.html" class="btn-leave">
+                ใจร้าย...จะออกจริงๆ เหรอ 🥺
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

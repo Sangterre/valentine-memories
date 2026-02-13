@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memories - 30 Moments</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Mali', cursive;
+            background: linear-gradient(0deg, #ffdde1 0%, #ee9ca7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- Gift Box Effect --- */
+        #gift-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.95); z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 0.8s ease;
+        }
+        .gift-box { position: relative; width: 120px; height: 120px; cursor: pointer; animation: bounce 2s infinite; }
+        .gift-lid { 
+            position: absolute; top: -15px; left: -5px; width: 130px; height: 30px; 
+            background: #ff3366; border-radius: 4px; z-index: 2; transition: transform 0.5s; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .gift-body { 
+            position: absolute; bottom: 0; width: 120px; height: 100px; 
+            background: #ff5e7e; border-radius: 0 0 8px 8px; z-index: 1; 
+        }
+        .ribbon { 
+            position: absolute; left: 50%; transform: translateX(-50%); 
+            width: 20px; height: 100%; background: #fff; 
+        }
+        .gift-open .gift-lid { transform: translateY(-60px) rotate(-10deg); }
+        .tap-text { margin-top: 20px; color: #ff3366; animation: pulse 1.5s infinite; }
+
+        /* --- Floating Hint (ข้อความเตือนให้เลื่อน) --- */
+        .scroll-hint {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px 15px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            font-size: 0.9rem;
+            color: #ff3366;
+            z-index: 100;
+            animation: bounce-hint 2s infinite;
+            display: none; /* ซ่อนตอนแรก จะโชว์ตอนเปิดกล่องแล้ว */
+            border: 2px solid #ff3366;
+        }
+
+        /* --- Main Content --- */
+        #gallery-container {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1.main-title {
+            color: #d63384;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px #fff;
+            opacity: 0; 
+            animation: slideDown 1s forwards 0.5s;
+        }
+        
+        p.subtitle { 
+            color: #666; margin-bottom: 40px; font-size: 1.1rem; 
+            opacity: 0;
+            animation: slideDown 1s forwards 0.8s;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding-bottom: 50px;
+        }
+
+        /* --- Polaroid Card Design --- */
+        .polaroid-item {
+            background: #fff;
+            padding: 15px 15px 25px 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            position: relative;
+            border-radius: 4px;
+            
+            opacity: 0;
+            transform: translateY(100px) scale(0.9);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .polaroid-item.show { opacity: 1; }
+        .polaroid-item.show:nth-child(odd) { transform: translateY(0) rotate(2deg) scale(1); }
+        .polaroid-item.show:nth-child(even) { transform: translateY(0) rotate(-2deg) scale(1); }
+        
+        .polaroid-item.show:hover {
+            transform: rotate(0deg) scale(1.05);
+            z-index: 10;
+            box-shadow: 0 15px 30px rgba(255, 51, 102, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .polaroid-item img {
+            width: 100%; height: 250px; object-fit: cover;
+            border-radius: 2px; border: 1px solid #eee; margin-bottom: 15px;
+        }
+
+        .caption { color: #555; font-size: 1rem; line-height: 1.4; }
+        .date-tag {
+            display: inline-block; background: #ffeb3b; color: #d63384;
+            padding: 2px 8px; border-radius: 10px; font-size: 0.8rem;
+            font-weight: bold; margin-bottom: 5px;
+        }
+
+        .end-credit {
+            margin-top: 80px; padding: 40px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 51, 102, 0.2);
+            opacity: 0; transform: scale(0.5);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .end-credit.show { opacity: 1; transform: scale(1); }
+        .end-credit h2 { color: #ff3366; font-size: 2rem; margin-bottom: 10px; }
+
+        /* --- Animations --- */
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes floatHeart { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; } }
+        @keyframes explodeUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-120vh) scale(1.5); opacity: 0; } }
+        @keyframes bounce-hint { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .heart { position: fixed; color: #ff3366; animation: floatHeart linear forwards; z-index: -1; pointer-events: none; }
+        .heart-explode { position: fixed; bottom: 0; font-size: 2rem; animation: explodeUp ease-out forwards; z-index: 1000; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="image/music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="music-control" id="music-toggle" onclick="toggleMusic()">
+        🔊
+    </div>
+
+    <div id="gift-overlay" onclick="openGift()">
+        <div class="gift-box" id="gift-box">
+            <div class="gift-lid"><div class="ribbon"></div></div>
+            <div class="gift-body"><div class="ribbon"></div></div>
+        </div>
+        <p class="tap-text">แตะเพื่อเปิดความทรงจำของเรา 🎁</p>
+    </div>
+
+    <div class="scroll-hint" id="scroll-hint">
+        เลื่อนลงให้สุดน้า 👇 ค่อยๆอ่าน!
+    </div>
+
+    <div id="gallery-container">
+        <h1 class="main-title">02/14/2026</h1>
+        <p class="subtitle">Together on Valentine’s Day</p>
+
+        <div class="gallery-grid">
+            <div class="polaroid-item"><img src="image/1.jpg" alt=""><div class="date-tag">Day 1</div><p class="caption">รูปแรกที่เราเจอกัน เขินมากทำตัวไม่ถูกเลย</p></div>
+            <div class="polaroid-item"><img src="image/2.jpg" alt=""><div class="date-tag">Happy Birthday</div><p class="caption">รูปนี้คือวันที่ตั้งใจนั่งรถไปหาที่พิจิตรในวันเกิด</p></div>
+            <div class="polaroid-item"><img src="image/3.jpg" alt=""><div class="date-tag">ไม่อยากกลับบ้าน</div><p class="caption">รูปนี้ถ่ายก่อนกลับ ตอนนั้นไม่อยากกลับเลย</p></div>
+            <div class="polaroid-item"><img src="image/4.jpg" alt=""><div class="date-tag">เขาค้อ</div><p class="caption">ทริปต่างจังหวัดครั้งแรก ขึ้นเขาค้อ</p></div>
+            <div class="polaroid-item"><img src="image/5.jpg" alt=""><div class="date-tag">ดูไดโนเสาร์</div><p class="caption">ไปดูไดโนเสาร์ก่อนกลับบ้าน</p></div>
+            <div class="polaroid-item"><img src="image/6.jpg" alt=""><div class="date-tag">ไปดูแพะแกะเกา</div><p class="caption">ไม่ใช่รูปที่ดูแพะแต่อยู่ในวันเดียวกัน อิอิ</p></div>
+            <div class="polaroid-item"><img src="image/7.jpg" alt=""><div class="date-tag">Happy New Year!!!</div><p class="caption">วันปีใหม่แฟนนั่งรถมาหา</p></div>
+            <div class="polaroid-item"><img src="image/9.jpg" alt=""><div class="date-tag">Cafe ธีมคิดมาก</div><p class="caption">ไปถ่ายรูปกันในวันขึ้นปีใหม่</p></div>
+            <div class="polaroid-item"><img src="image/10.jpg" alt=""><div class="date-tag">มังกรซีฟู๊ด</div><p class="caption">ไปกินอาหารทะเล!!!</p></div>
+            <div class="polaroid-item"><img src="image/11.jpg" alt=""><div class="date-tag">ไปดูกังฟูแพนด้า</div><p class="caption">ไปดูกังฟูแพนด้าหน้าเป็นแบบนี้ และอาหารเป็นพิษจากมังกร</p></div>
+            <div class="polaroid-item"><img src="image/12.jpg" alt=""><div class="date-tag">Dream World!!!</div><p class="caption">ไปเที่ยวสวนสนุกกัน แฟนอ้วกแตก</p></div>
+            <div class="polaroid-item"><img src="image/13.jpg" alt=""><div class="date-tag">Picture Dream World</div><p class="caption">โดนดักตบให้ซื้อรูป 555555</p></div>
+            <div class="polaroid-item"><img src="image/14.jpg" alt=""><div class="date-tag">Fs VS Mith</div><p class="caption">ไปดูแข่ง Valorant</p></div>
+            <div class="polaroid-item"><img src="image/15.jpg" alt=""><div class="date-tag">Full Sense</div><p class="caption">ได้บงมา คุณจีจังแจกซีอีโอใจดี</p></div>
+            <div class="polaroid-item"><img src="image/16.jpg" alt=""><div class="date-tag">ไปนครสวรรค์</div><p class="caption">ไปหาแม่เธอด้วย และเธอไปถือป้าย</p></div>
+            <div class="polaroid-item"><img src="image/17.jpg" alt=""><div class="date-tag">คนแบกของ</div><p class="caption">รูปนี้แฟนไปถือป้ายหนักๆร้อนๆ เราก็ร้อนเหมือนกัน55555</p></div>
+            <div class="polaroid-item"><img src="image/18.jpg" alt=""><div class="date-tag">แฟนสวยมาก</div><p class="caption">รูปคู่กับแฟนหลังจากที่ป้ายเสร็จ หลังจากนั้นก็ตามสภาพ</p></div>
+            <div class="polaroid-item"><img src="image/19.jpg" alt=""><div class="date-tag">Bike</div><p class="caption">ไปปั่นจักรยานเหนื่อยมากปวดขา แต่ชอบมากวิวดี</p></div>
+            <div class="polaroid-item"><img src="image/20.jpg" alt=""><div class="date-tag">Aquarium Date</div><p class="caption">ไปดูปลาที่ Aquarium กันนนน</p></div>
+            <div class="polaroid-item"><img src="image/21.jpg" alt=""><div class="date-tag">กระเบน</div><p class="caption">ปลากระเบนมั้งตัวอย่างใหญ่</p></div>
+            <div class="polaroid-item"><img src="image/22.jpg" alt=""><div class="date-tag">รูปอะไรไม่รู้</div><p class="caption">เห็นแฟนใส่ไว้ในไลน์แล้วตลกดี</p></div>
+            <div class="polaroid-item"><img src="image/23.jpg" alt=""><div class="date-tag">น่าจะปลาแหละ</div><p class="caption">รูปจากที่ไปดูปลา น่าจะกระเบนแหละ55555</p></div>
+            <div class="polaroid-item"><img src="image/24.jpg" alt=""><div class="date-tag">Happy New Year</div><p class="caption">อันนี้ปีใหม่ของอีกปี ไปดูหิมะปลอมที่เหมือนรังแค</p></div>
+            <div class="polaroid-item"><img src="image/25.jpg" alt=""><div class="date-tag">รูปคู่คึ</div><p class="caption">เห็นกระจกเป็นต้องถ่าย ไม่ว่าจะมืดหรือสว่าง</p></div>
+            <div class="polaroid-item"><img src="image/26.jpg" alt=""><div class="date-tag">Cafe</div><p class="caption">ไปถ่ายรูปคาเฟ่แถวบ้าน เสื้อแดงใช้คุ้มเลย</p></div>
+            <div class="polaroid-item"><img src="image/27.jpg" alt=""><div class="date-tag">Logitec G Pro</div><p class="caption">แฟนซื้อของขวัญวันเกิดให้ มีหูฟังด้วยแต่ไม่มีรูปหาไม่เจอ</p></div>
+            <div class="polaroid-item"><img src="image/28.jpg" alt=""><div class="date-tag">Tiger Group</div><p class="caption">ทริปต่างจังหวัดกับเพื่อนๆครั้งแรก</p></div>
+            <div class="polaroid-item"><img src="image/29.jpg" alt=""><div class="date-tag">หาดชะอำ</div><p class="caption">ชอบรูปนี้มาก ต้องสวีทกับแฟนหน่อย</p></div>
+            <div class="polaroid-item"><img src="image/30.jpg" alt=""><div class="date-tag">คาเฟ่เป็ด</div><p class="caption">น้องเป็ดน่ารักมาก คาเฟ่นี้แต่โครตจะร้อน!!!!</p></div>
+        </div>
+
+        <div class="end-credit">
+            <h2>Happy Valentine's Day 💖</h2>
+            <p>รักนะครับ อิอิ ขอบคุณที่อยู่ด้วยกันมา</p>
+        </div>
+    </div>
+
+    <script>
+        function openGift() {
+            const overlay = document.getElementById('gift-overlay');
+            const box = document.getElementById('gift-box');
+            const content = document.getElementById('gallery-container');
+            const scrollHint = document.getElementById('scroll-hint');
+            const musicControl = document.getElementById('music-toggle');
+            const audio = document.getElementById('bg-music');
+
+            box.classList.add('gift-open');
+            
+            // --- สั่งเล่นเพลงเมื่อกดเปิดกล่อง ---
+            audio.volume = 0.5; // ปรับระดับเสียงเริ่มต้น (0.0 - 1.0)
+            audio.play().catch(error => {
+                console.log("Auto-play failed, waiting for interaction.");
+            });
+
+            setTimeout(() => {
+                overlay.style.opacity = '0';
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                    content.style.display = 'block';
+                    scrollHint.style.display = 'block';
+                    musicControl.style.display = 'block'; // โชว์ปุ่มเพลง
+                    startHearts(); 
+                    initScrollAnimation();
+                }, 800);
+            }, 600);
+        }
+
+        // ฟังก์ชันเปิด-ปิดเสียง
+        function toggleMusic() {
+            const audio = document.getElementById('bg-music');
+            const btn = document.getElementById('music-toggle');
+            if (audio.paused) {
+                audio.play();
+                btn.innerHTML = '🔊';
+            } else {
+                audio.pause();
+                btn.innerHTML = '🔇';
+            }
+        }
+
+        function initScrollAnimation() {
+            const items = document.querySelectorAll('.polaroid-item');
+            const footer = document.querySelector('.end-credit');
+            const scrollHint = document.getElementById('scroll-hint');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        
+                        if (entry.target.classList.contains('end-credit')) {
+                            entry.target.classList.add('show');
+                            explodeHearts();
+                            scrollHint.style.display = 'none'; // ซ่อนปุ่มแจ้งเตือนเมื่อถึงข้างล่างสุด
+                        } else {
+                            setTimeout(() => {
+                                entry.target.classList.add('show');
+                            }, (index % 5) * 100); 
+                        }
+                        
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { 
+                threshold: 0.8
+            });
+
+            items.forEach(item => observer.observe(item));
+            observer.observe(footer);
+        }
+
+        function explodeHearts() {
+            for(let i=0; i<100; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart-explode');
+                    heart.innerHTML = ['❤️', '💖', '💘', '💕', '😍'][Math.floor(Math.random() * 5)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = (Math.random() * 40 + 20) + 'px';
+                    heart.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 20);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = ['❤️', '💖', '💘', '💕'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        function startHearts() {
+            setInterval(createHeart, 400);
+        }
+    </script>
+</body>
+</html>

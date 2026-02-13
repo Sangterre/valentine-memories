@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to My Heart Box</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Mali', cursive;
+            /* สีพื้นหลังโทนฟ้าพาสเทล ตัดกับสีชมพู ให้ดูสดใสขึ้น */
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ตกแต่งก้อนเมฆลอยไปมา */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            z-index: 0;
+            animation: floatCloud linear infinite;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            position: relative;
+            animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .icon-header {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: swing 2s infinite ease-in-out;
+        }
+
+        h2 {
+            color: #555;
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: #4a90e2; /* สีฟ้าเข้มเข้ากับธีม */
+        }
+
+        p.desc {
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* ปุ่มหลัก (ออกเดินทาง) */
+        .btn-start {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 154, 158, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 154, 158, 0.6);
+        }
+
+        .btn-start::after {
+            content: '🚀';
+            margin-left: 10px;
+        }
+
+        /* ปุ่มรอง (กลับหน้าแรก - กับดัก) */
+        .btn-back {
+            background: #fff;
+            color: #aaa;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 50px;
+            border: 2px solid #eee;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-back:hover {
+            background: #f0f0f0;
+            color: #888;
+        }
+
+        /* Animations */
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        @keyframes floatCloud {
+            from { transform: translateX(-200px); }
+            to { transform: translateX(100vw); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="cloud" style="width: 100px; height: 40px; top: 10%; left: -10%; animation-duration: 15s;"></div>
+    <div class="cloud" style="width: 150px; height: 60px; top: 20%; left: -20%; animation-duration: 25s; animation-delay: 2s;"></div>
+    <div class="cloud" style="width: 80px; height: 30px; top: 70%; left: -10%; animation-duration: 18s; animation-delay: 5s;"></div>
+
+    <div class="container">
+        <div class="icon-header">💌</div>
+        <h2>ยินดีต้อนรับสู่<br>กล่องดวงใจใบน้อยๆ</h2>
+        <p class="desc">ข้างในมีความทรงจำของเราซ่อนอยู่<br>พร้อมจะไปดูกันรึยังครับ?</p>
+        
+        <div class="btn-group">
+            <a href="Realsanglengz.html" class="btn-start">ออกเดินทาง</a>
+            
+            <a href="notback.html" class="btn-back">กลับไปหน้าแรก</a>
+        </div>
+    </div>
+
+</body>
+</html>

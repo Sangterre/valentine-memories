@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Don't go please - SangLengz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Mali', cursive;
+            /* สีพื้นหลังโทนเหงาๆ (เทาอมน้ำเงิน) */
+            background: linear-gradient(180deg, #cfd9df 0%, #e2ebf0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* เอฟเฟกต์ฝนตก (Rain Effect) */
+        .rain {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background-image: url('https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.10/font/weathericons-regular-webfont.svg'); /* ใช้เทคนิค CSS Gradient ทำเส้นฝนแทน */
+            pointer-events: none;
+        }
+        
+        /* สร้างเม็ดฝนด้วย CSS */
+        .raindrop {
+            position: absolute;
+            background-color: #a0c4ff;
+            width: 2px;
+            height: 15px;
+            top: -20px;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+
+        .sad-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            text-align: center;
+            max-width: 400px;
+            width: 85%;
+            z-index: 10;
+            border: 1px solid #fff;
+            position: relative;
+        }
+
+        .sad-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: sob 2s infinite; /* อนิเมชั่นสะอึกสะอื้น */
+        }
+
+        /* น้ำตาไหล */
+        .tear {
+            position: absolute;
+            top: 55px; /* ปรับตำแหน่งให้อยู่ใต้ตา */
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            background: #a0c4ff;
+            border-radius: 50%;
+            transform: translateX(-15px);
+            animation: tearDrop 2s infinite;
+        }
+        .tear:nth-child(2) {
+            transform: translateX(15px);
+            animation-delay: 1s;
+        }
+
+        h2 {
+            color: #7b8fa3;
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #8898aa;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* ปุ่ม "ไม่ออก" (ความหวัง) */
+        .btn-stay {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 154, 158, 0.4);
+            transition: all 0.3s;
+        }
+        .btn-stay:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 154, 158, 0.6);
+        }
+
+        /* ปุ่ม "ออกจริงๆ" (ดูเศร้าๆ ดำๆ เทาๆ) */
+        .btn-leave {
+            background: transparent;
+            color: #999;
+            padding: 10px;
+            border-radius: 50px;
+            text-decoration: underline;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .btn-leave:hover {
+            color: #555;
+        }
+
+        /* Animations */
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+
+        @keyframes sob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes tearDrop {
+            0% { top: 130px; opacity: 1; }
+            100% { top: 180px; opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="rain-container"></div>
+
+    <div class="sad-card">
+        <div class="sad-icon">
+            😭
+            <div class="tear"></div> 
+            <div class="tear"></div>
+        </div>
+        
+        <h2>จะออกจริงๆ หรอ...</h2>
+        <p>
+            <strong>"เสียใจจังเลยนะเนี่ย"</strong><br>
+            เค้าอุตส่าห์ตั้งใจทำให้นะ<br>
+            จะไม่ดูจริงๆ หรอ? 🥺
+        </p>
+
+        <div class="btn-group">
+            <a href="sanglengz.html" class="btn-stay">
+                โอ๋ๆ...อะๆ ไม่ออกก็ได้ ❤️
+            </a>
+            
+            <a href="back.html" class="btn-leave">
+                ยืนยันจะออกจากกล่อง (ใจแข็งจัง)
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Script สร้างฝนตก
+        const rainContainer = document.getElementById('rain-container');
+        
+        function createRain() {
+            const drop = document.createElement('div');
+            drop.classList.add('raindrop');
+            drop.style.left = Math.random() * 100 + 'vw';
+            drop.style.animationDuration = Math.random() * 1 + 0.5 + 's'; // ความเร็วสุ่ม
+            drop.style.opacity = Math.random();
+            
+            rainContainer.appendChild(drop);
+            
+            setTimeout(() => {
+                drop.remove();
+            }, 2000);
+        }
+
+        setInterval(createRain, 50); // สร้างเม็ดฝนทุกๆ 50ms
+    </script>
+</body>
+</html>
